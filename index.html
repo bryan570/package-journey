@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Package Journey</title>
+<meta name="description" content="A one-page field guide that follows a single order through Amazon's fulfillment network in six stages, built from public talks and papers, with notes from the delivery station floor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Package Journey: how Amazon's fulfillment network works">
+<meta property="og:description" content="Six stages from forecast to front door, built from public sources, with notes from the delivery station floor. By Bryan Albert.">
+<meta property="og:image" content="https://bryan570.github.io/package-journey/preview.png">
+<meta property="og:url" content="https://bryan570.github.io/package-journey/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a document to read, edited to be scanned
+   IDEA warehouse floor signage: painted lane tape, stencilled station numbers, a package riding the route
+   PICTURE one yellow-tape route across a dark floor band, six drawn stations, a kraft box at the chosen one
+   COLOUR floor charcoal #1d2124, tape yellow #ffd23f, kraft #b98a5a, white; signal red #e2483d for limits
+   TYPE Barlow Condensed 700 for signage + Barlow for text
+   LAYOUT finding across the top of the dark band, route full width under it; stages stack below; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1b1e21,#eceae6);--soft:light-dark(#5b6168,#a7abb0);--rule:light-dark(#dfe1e3,#2e3236);--panel:light-dark(#f4f4f2,#1c1f22);--floor:#1d2124;--tape:#ffd23f;--kraft:#b98a5a;--red:light-dark(#c8352b,#ff6b5f);--link:light-dark(#0b5c8f,#7cc4f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--link);text-underline-offset:2px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--floor);color:#f4f2ee;padding-bottom:clamp(20px,3vw,40px)}
+.top h1{font-size:clamp(36px,5.2vw,58px);max-width:15ch}
+.lede{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lede p{margin:0;color:#d4d6d8;max-width:62ch}
+.lede .by{font-size:14px;color:#a9adb1;margin-top:10px}
+@media(max-width:760px){.lede{grid-template-columns:minmax(0,1fr)}}
+.route{position:relative;margin-top:clamp(26px,4vw,48px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:58px;height:10px;background:repeating-linear-gradient(90deg,var(--tape) 0 46px,transparent 46px 60px);border-radius:2px}
+.st{position:relative;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 4px 8px;text-align:center;border-radius:10px;min-height:44px}
+.st:focus-visible{outline:3px solid var(--tape);outline-offset:4px}
+.ico{display:grid;place-items:center;width:116px;max-width:100%;height:116px;margin:0 auto;border-radius:50%;background:#2a2f33;border:3px solid #3b4247;position:relative;transition:border-color .25s,background .25s}
+.ico svg{width:58%;height:58%}
+.st[aria-pressed=true] .ico{border-color:var(--tape);background:#33393e}
+.num{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:var(--tape);color:#1d2124;font:700 15px/1 "Barlow Condensed",sans-serif;padding:4px 8px;border-radius:4px}
+.st b{display:block;font:700 19px/1.1 "Barlow Condensed",sans-serif;margin-top:12px}
+.st small{display:block;color:#a9adb1;font-size:14px;line-height:1.35;margin-top:3px}
+.box{position:absolute;right:-24px;bottom:-8px;width:30px;height:25px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.st[aria-pressed=true] .box{opacity:1;transform:none}
+.take{margin-top:clamp(22px,3vw,34px);border-left:4px solid var(--tape);border-radius:4px;padding:14px 20px;background:#262b2f}
+.take h2{font-size:24px;color:var(--tape)}
+.take ol{margin:8px 0 0;padding-left:1.3em;display:grid;gap:8px;color:#d4d6d8}
+.take b{color:#f4f2ee}
+.hint{margin:16px 0 0;font-size:14px;color:#a9adb1}
+@media(max-width:820px){.ico{width:88px;height:88px}.route::before{top:44px}}
+@media(max-width:600px){
+.route{grid-template-columns:minmax(0,1fr);gap:4px}
+.route::before{left:43px;right:auto;top:20px;bottom:20px;width:10px;height:auto;background:repeating-linear-gradient(180deg,var(--tape) 0 30px,transparent 30px 40px)}
+.st{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;text-align:left;gap:14px;padding:4px 0}
+.ico{width:76px;height:76px;margin:0 10px}
+.st b{margin-top:0}
+.box{right:auto;left:62px;bottom:-4px;width:24px;height:20px}
+}
+</style>
+<header class="top band">
+<div class="wrap">
+<div class="lede">
+<div>
+<h1>The Package Journey</h1>
+</div>
+<div>
+<p>One order passes through six decisions before it reaches a doorstep: what to buy, which region holds it, which bin it sits in, how it gets sorted, whether the building is ready, and which route carries it. This guide walks each stage using talks and papers Amazon and its partners published, with notes from the delivery station floor.</p>
+<p class="by">Bryan Albert · Public sources, December 2026 · Views are my own and do not represent Amazon</p>
+</div>
+</div>
+<div class="take"><h2>What I took away</h2><ol>
+<li><b>Speed is decided before anyone orders.</b> Most of what makes next-day delivery possible is set in advance: what to buy, which region holds it, and where it sits. The trucks carry out a plan made days earlier.</li>
+<li><b>The hard problems now sit at the handoffs.</b> Each stage has improved against its own measures; in-region fulfillment rose from 62% to 76%. What remains is the seam where one stage's plan meets the next stage's capacity, and the last mile is where every upstream variance arrives at once.</li>
+<li><b>The talks cover machines; the floor runs on people handling exceptions.</b> A missorted package, a late trailer or a damaged label is resolved by an associate in minutes. That work rarely appears in public material, and it is where I would look first for gains.</li>
+</ol></div>
+<nav class="route" id="route" aria-label="Stages of the package journey"></nav>
+<p class="hint">Pick a stage to jump to it. Every stage is written out below.</p>
+</div>
+</header>
+
+<style>
+.stages{padding-top:clamp(24px,3vw,44px)}
+.stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--rule)}
+.stage:first-child{border-top:0}
+.stage.on .tag{background:var(--tape);color:#1d2124}
+.tag{display:inline-block;font:700 15px/1 "Barlow Condensed",sans-serif;background:var(--floor);color:var(--tape);padding:6px 9px;border-radius:4px;transition:background .25s,color .25s}
+.stage h2{font-size:clamp(30px,3.6vw,42px);margin:12px 0 10px}
+.stage .sum{margin:0;color:var(--soft)}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.q h3{font-size:20px;margin-bottom:6px}
+.q p,.q ul{margin:0}
+.q ul{padding-left:1.1em}
+.q li+li{margin-top:5px}
+.figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5em,1fr));gap:12px}
+.fg{background:var(--panel);border-radius:8px;padding:14px 16px}
+.fg strong{display:block;font:700 clamp(24px,2.4vw,32px)/1.05 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
+.fg span{display:block;font-size:14.5px;line-height:1.4;margin-top:6px;color:var(--soft)}
+.limit{color:var(--red);font-weight:600}
+.db{grid-column:1/-1;margin:0;background:var(--panel);border-radius:8px;padding:16px 18px}
+.db figcaption{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin-bottom:12px}
+.dr{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.dl{font-size:15px;line-height:1.3}.dl small{display:block;color:var(--soft);font-size:13px}
+.dt{position:relative;height:14px;background:linear-gradient(90deg,var(--rule) 0 1px,transparent 1px) 0 0/25% 100%,color-mix(in srgb,var(--rule) 45%,transparent);border-radius:7px}
+.dbar{position:absolute;top:5px;height:4px;background:var(--kraft)}
+.dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%)}
+.dot.b{background:var(--soft)}.dot.a{background:#e0a800;box-shadow:0 0 0 2px var(--panel)}
+.dv{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:15px}
+.dk{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13px;color:var(--soft)}
+.dk .dot{position:relative;display:inline-block;transform:none;top:2px;margin-right:6px}
+@media(max-width:600px){.dr{grid-template-columns:minmax(0,1fr) auto}.dt{grid-column:1/-1;grid-row:2}}
+.watch{grid-column:1/-1}
+.watch ul{list-style:none;padding:0;display:grid;gap:6px}
+.watch li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kind{font:600 13px/1 Barlow,sans-serif;color:var(--soft);border:1px solid var(--rule);border-radius:4px;padding:3px 6px;white-space:nowrap}
+.floor{grid-column:1/-1;border-left:4px solid var(--kraft);border-radius:4px;padding:14px 18px;background:color-mix(in srgb,var(--kraft) 10%,transparent)}
+.floor h3{color:var(--kraft)}
+.floor p{margin:6px 0 0}
+.floor .todo{font-size:14.5px;color:var(--soft)}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band stages">
+<div class="wrap" id="stages"></div>
+</main>
+
+<style>
+.hand{background:var(--floor);color:#f4f2ee}
+.hand h2{font-size:clamp(30px,3.6vw,42px);max-width:22ch}
+.hand>.wrap>p{color:#d4d6d8;max-width:66ch;margin:12px 0 0}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.hc{background:#272c30;border-radius:10px;padding:18px 20px;border-top:4px solid var(--tape)}
+.hc .path{font:700 17px/1.2 "Barlow Condensed",sans-serif;color:var(--tape)}
+.hc h3{font-size:22px;margin:8px 0}
+.hc p{margin:0;color:#d4d6d8;font-size:15.5px}
+.hc .ask{margin-top:14px;color:#e4e5e6;border-left:3px solid var(--kraft);padding:4px 0 4px 12px;font-size:15px}
+.hc .ask span{display:block;color:#e2c49f;font-weight:600}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hand" id="handoffs">
+<div class="wrap">
+<h2>Where one stage's decision becomes the next stage's problem</h2>
+<p>Each stage optimizes its own measure. The interesting failures happen at the handoffs, where a choice upstream changes the work downstream.</p>
+<div class="hgrid">
+<article class="hc">
+<div class="path">Stage 1 → Stage 2</div>
+<h3>Buying the right amount in the wrong place</h3>
+<p>A forecast can be right for the country and still wrong for a region. Regionalization made that matter more: once each region is meant to serve itself, stock in the wrong region means a long-distance shipment or a slower promise.</p>
+<p class="ask"><span>From the floor</span>From the station, the cause is invisible. A shortage upstream shows up only as packages arriving later or from farther away. Better forecasts help, but shared visibility at the handoffs would help each stage plan for the others.</p>
+</article>
+<article class="hc">
+<div class="path">Stage 2 → Stage 6</div>
+<h3>Shorter trips change what arrives at the station</h3>
+<p>Amazon reports in-region fulfillment rising from 62% to 76%. More orders now start in buildings closer to the customer, which shifts the timing and mix of trucks that reach a delivery station.</p>
+<p class="ask"><span>From the floor</span>Early trailers crowd staging space; late trailers shrink sort time. Either way, van departure is the fixed point, so the station absorbs the difference with people and buffer space.</p>
+</article>
+<article class="hc">
+<div class="path">Stage 3 and 4 → Stage 6</div>
+<h3>Fulfillment center tools are moving to the station</h3>
+<p>Computer vision first used in vans (VAPR) is being adapted for station sorting (VASS). The same idea as robotic picking applies: let the system find the item so the person can move it.</p>
+<p class="ask"><span>From the floor</span>Stow to the route bag. It is the step that most depends on an associate matching a package to a destination from memory or a handheld, which is the exact problem Amazon built VASS to solve.</p>
+</article>
+</div>
+</div>
+</section>
+
+<style>
+.list h2{font-size:clamp(30px,3.6vw,42px)}
+.list>.wrap>p{color:var(--soft);margin:10px 0 18px;max-width:66ch}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 16px/1.2 "Barlow Condensed",sans-serif;border-bottom:2px solid var(--ink)}
+td.n{white-space:nowrap}
+.src{columns:2 320px;column-gap:40px;padding-left:1.1em;margin:0;font-size:15px}
+.src li{break-inside:avoid;margin-bottom:6px}
+.about{margin-top:44px;padding-top:24px;border-top:2px solid var(--ink);max-width:72ch}
+.about h2{font-size:28px;margin-bottom:8px}
+.about p{margin:0 0 8px}
+.foot{font-size:14px;color:var(--soft);margin-top:26px;max-width:72ch}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--soft);flex:none}}
+</style>
+<style>
+.rec h2{font-size:clamp(30px,3.6vw,42px);max-width:24ch}
+.rec>.wrap>p{color:var(--soft);max-width:66ch;margin:10px 0 0}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.rc{border-top:4px solid var(--tape);border-radius:8px;padding:16px 18px;background:var(--panel)}
+.rc .k{font:700 15px/1 "Barlow Condensed",sans-serif;background:var(--floor);color:var(--tape);display:inline-block;padding:5px 8px;border-radius:4px}
+.rc h3{font-size:22px;margin:10px 0 6px}
+.rc p{margin:0;font-size:15.5px}
+@media(max-width:960px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rec" id="change">
+<div class="wrap">
+<h2>One change I would test at a delivery station</h2>
+<p>A small, measurable proposal drawn from the stages above: a problem, a low-cost change, the measure that would prove it, and a test small enough to run in one zone.</p>
+<div class="rgrid">
+<div class="rc"><span class="k">1</span><h3>The problem</h3><p>Sorting a package into the right route bag depends on the associate matching it to a destination from memory or a handheld. Amazon names this as a source of mental load and missorts in its own description of conventional sorting. <a href="https://www.aboutamazon.com/news/transportation/amazon-ai-package-sorting-technology">[11]</a></p></div>
+<div class="rc"><span class="k">2</span><h3>The change</h3><p>Before vision tools reach every station, test a low-cost version of the same idea: clear visual zone markers at eye level over each group of route bags, so the associate confirms the destination at a glance before stowing. It borrows from stages 4 and 6: let the setup point, let the person move.</p></div>
+<div class="rc"><span class="k">3</span><h3>The measure</h3><p>Missorts per 1,000 packages found at staging and loading. Stow rate per hour alongside it, so accuracy does not come at the cost of speed. Associate feedback after the first week as a third check.</p></div>
+<div class="rc"><span class="k">4</span><h3>The test</h3><p>One sort zone for two weeks at normal volume, not peak, compared with a similar zone that keeps the current setup. If missorts fall and stow rate holds, extend to a second zone and repeat.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band list" id="watch">
+<div class="wrap">
+<h2>Watch list</h2>
+<p>Eight public recordings, in journey order. Each link was checked against its publisher in December 2026.</p>
+<div class="tw">
+<table class="stack">
+<thead><tr><th>Stage</th><th>Talk</th><th>Publisher</th><th>Date</th></tr></thead>
+<tbody id="talks"></tbody>
+</table>
+</div>
+<h2 style="margin-top:44px">Sources</h2>
+<p>Figures on this page come from these pages, opened in December 2026.</p>
+<ol class="src" id="srcs"></ol>
+<div class="about"><h2>About the author</h2><p>Bryan Albert is an associate at an Amazon delivery station in Clare, Michigan, cross-trained across its process paths. He is finishing a degree in Management Information Systems at Northwood University and is working toward operations and business analyst roles. He also wrote a five-year financial analysis of Amazon, posted with this guide.</p><p><a href="https://www.linkedin.com/in/-bryanalbert/">linkedin.com/in/-bryanalbert</a></p></div>
+<p class="foot">"Common measures" are standard operations measures for each kind of work, not Amazon's internal metrics. Figures are as published by each source, at the date given. Nothing here comes from non-public material.</p>
+</div>
+</section>
+
+<script>
+{
+const S={
+scot:["Amazon Science: re:MARS revisited, Amazon's supply chain optimization (Oct 18, 2022)","https://www.amazon.science/latest-news/remars-revisited-amazons-supply-chain-optimization"],
+awsops:["AWS: Amazon supply chain and fulfillment","https://aws.amazon.com/about-aws/learn-from-amazon/e-commerce/"],
+inf:["INFORMS Journal on Applied Analytics: Regionalize and Scale, Amazon's fulfillment network design (2026), abstract","https://econpapers.repec.org/RePEc:inm:orinte:v:56:y:2026:i:1:p:23-41"],
+stow:["arXiv: Stow, robotic packing of items into fabric pods (May 2025)","https://arxiv.org/abs/2505.04572"],
+ieee:["IEEE Spectrum: Amazon's Vulcan robots now stow items faster than humans (May 7, 2025)","https://spectrum.ieee.org/amp/amazon-stowing-robots-2671890346"],
+robin:["Amazon Science: re:MARS revisited, how Amazon builds AI-enabled perception for robots (Oct 26, 2022)","https://www.amazon.science/latest-news/remars-revisited-how-amazon-builds-ai-enabled-perception-for-robots"],
+ti:["Texas Instruments case study: Designing Proteus, Amazon's first autonomous mobile robot","https://ti.com/about-ti/company/case-study/amazon-robotics.html"],
+mil:["About Amazon: Amazon deploys its one millionth robot","https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model"],
+ort:["AWS Machine Learning Blog: How Amazon uses Nova models to automate operational readiness testing (Feb 10, 2026)","https://aws.amazon.com/blogs/machine-learning/how-amazon-uses-amazon-nova-models-to-automate-operational-readiness-testing-for-new-fulfillment-centers"],
+how:["About Amazon: How does your Amazon order get to your doorstep? (updated Apr 26, 2024)","https://aboutamazon.com/news/operations/how-do-amazon-packages-get-delivered"],
+vass:["About Amazon: New AI tech to make sorting packages easier for delivery station employees (May 7, 2025)","https://www.aboutamazon.com/news/transportation/amazon-ai-package-sorting-technology"]
+};
+const T={
+scot:["Hands-off-the-wheel automation: Amazon's supply chain optimization (re:MARS)","Amazon Science (video on page)","Jun 27, 2022","https://www.amazon.science/latest-news/remars-revisited-amazons-supply-chain-optimization"],
+edel:["2025 Edelman Award Presentation: Amazon","INFORMS","Jul 15, 2025","https://www.youtube.com/watch?v=-xZo2nQY3W4"],
+parn:["Stanford Seminar: Stowing and Picking Items in E-Commerce, Aaron Parness","Stanford Online","Oct 26, 2023","https://www.youtube.com/watch?v=PrcypjtWse4"],
+vul:["Meet the New Amazon Robot That Can Feel What It Touches","CNBC","May 7, 2025","https://www.youtube.com/watch?v=2X4CU3jmw-g"],
+rob:["How Amazon builds AI-enabled perception for robots (re:MARS)","Amazon Science (video on page)","Jun 27, 2022","https://www.amazon.science/latest-news/remars-revisited-how-amazon-builds-ai-enabled-perception-for-robots"],
+tiv:["Amazon and TI unite for safer, smarter robotics","Texas Instruments","Sep 18, 2024","https://ti.com/video/6359946167112"],
+brady:["Tye Brady (Amazon Robotics): Why 99% Isn't Enough for a Million Robots","Imagination in Action","Nov 5, 2026","https://www.youtube.com/watch?v=Z945Yxb2jKQ"],
+ind:["Automating Amazon Fulfillment Center Operations with Generative AI (re:Invent, IND393)","AWS Events","Dec 6, 2025","https://www.youtube.com/watch?v=si9STrMHG6A"]
+};
+const ink='#f4f2ee',y='#ffd23f';
+const I={
+buy:`<path d="M10 52h44M14 52V30M26 52V20M38 52V34M50 52V14" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><path d="M12 24l14-10 12 12 14-16" stroke="${y}" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+reg:`<g stroke="${ink}" stroke-width="3" fill="none"><rect x="8" y="12" width="48" height="40" rx="4"/><path d="M24 12v40M40 12v40M8 32h48"/></g><circle cx="32" cy="22" r="5" fill="${y}"/>`,
+pod:`<g stroke="${ink}" stroke-width="3" fill="none"><rect x="14" y="8" width="36" height="48" rx="2"/><path d="M14 20h36M14 32h36M14 44h36M32 8v48"/></g><rect x="35" y="23" width="11" height="7" fill="${y}"/>`,
+sort:`<path d="M6 44h52" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="50" r="3" fill="${ink}"/><circle cx="32" cy="50" r="3" fill="${ink}"/><circle cx="50" cy="50" r="3" fill="${ink}"/><rect x="12" y="30" width="14" height="12" fill="${y}"/><rect x="34" y="26" width="16" height="16" fill="none" stroke="${ink}" stroke-width="3"/><path d="M40 10v12M34 16l6 6 6-6" stroke="${y}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+bld:`<path d="M8 54V26l24-14 24 14v28z" stroke="${ink}" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M22 38l7 7 13-14" stroke="${y}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+van:`<path d="M6 44V20h30v24M36 28h12l8 9v7H36" stroke="${ink}" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="17" cy="46" r="5" fill="${y}"/><circle cx="46" cy="46" r="5" fill="${y}"/>`
+};
+const box=`<svg class="box" viewBox="0 0 34 28" aria-hidden="true"><rect x="1" y="5" width="32" height="22" rx="2" fill="#b98a5a"/><path d="M1 5l5-4h22l5 4z" fill="#cfa477"/><rect x="14" y="1" width="6" height="26" fill="#e9d7bd" opacity=".8"/></svg>`;
+const G=[
+{id:"forecast",icon:"buy",name:"Forecast and buy",short:"How much to stock",
+sum:"Before anyone orders, software decides what Amazon should buy, how much, and where to put it.",
+dec:"Which products to buy from suppliers, in what quantity, and where in the network to place them. Amazon's Supply Chain Optimization Technologies (SCOT) team runs this with operations research and machine learning.",
+hard:["Demand is uncertain for every product, every week, at once.","The network kept changing under the system: it more than doubled in the five years before 2022.","Decisions run with little human sign-off, so a bad input can travel far before a person sees it."],
+meas:["Forecast accuracy","In-stock rate on what customers want","Inventory holding cost"],
+figs:[["2 to 24 hrs","Delivery window the system plans around, per Amazon Science (2022)","scot"],["2x","Network growth in the five years before 2022","scot"],["Tens of millions","Products distributed across the network weekly, per AWS","awsops"]],
+talks:["scot"],
+floor:"A delivery station sees the forecast only as volume. When demand runs above plan, it reaches the station as more packages to sort in the same window before vans leave. The station cannot change the forecast; its job is to absorb the swing without missing departures."},
+{id:"regions",icon:"reg",name:"Place inventory by region",short:"Which region holds it",
+sum:"In 2023 Amazon split its US network into eight regions so most orders are filled close to the customer.",
+dec:"How to divide the country into regions, which buildings serve each one, and how much inventory each region holds so it can serve itself.",
+hard:["A national network shipped from wherever there was room, so packages traveled far and were handled often.","Holding stock in every region costs more inventory than holding it once.","Region design, software and operations all had to change together, in about 1.5 years."],
+meas:["Share of orders filled in-region","Cost to serve per unit","Miles and handling touches per package"],
+chart:{title:"Regionalization kept more orders close and cut travel and handling",rows:[["Orders filled in-region","% of orders",62,76],["Distance from site to customer","index, before = 100",100,85],["Middle-mile touches per package","index, before = 100",100,88]],src:"inf"},
+figs:[["8","Self-sufficient US regions, fully deployed by March 2023","inf"],["$0.45+","US savings per unit, the first decline in cost to serve since 2018","inf"]],
+talks:["edel"],
+floor:"On the floor, regionalization is not visible as a strategy. It shows up in what arrives and when. For a station, the practical test of the design is simple: do inbound trailers arrive when the sort plan expects them?"},
+{id:"stow",icon:"pod",name:"Stow and pick",short:"Which bin it sits in",
+sum:"Items go into fabric pods, shelves on wheels that robots carry to workers. Robots are now learning to do the stowing themselves.",
+dec:"Where each incoming item goes in a pod, and how it is taken out again for an order, quickly and without damage.",
+hard:["Pods are packed tight, behind elastic bands, so every stow is a squeeze into clutter.","A single warehouse holds over a million unique items, and new ones arrive constantly.","Robots must run about 20 hours a day next to people."],
+meas:["Units stowed or picked per hour","Stow and pick defects","Storage density per bin"],
+figs:[["500,000+","Robotic stows in a working fulfillment center","stow"],["300/hr","Vulcan's target rate, 20 hours a day","ieee"],["80%","Share of hand-stowed items Vulcan aims to handle, out of about 14 billion a year","ieee"],["~Even","Average robot now slightly faster than the average person; the fastest people still win","ieee"]],
+limit:"Safety choice: the stow robot favors overhead shelves so people work the lower ones.",limitSrc:"stow",
+talks:["parn","vul"],
+floor:"Station stow is simpler than pod stow, but the same rule holds: a package placed in the wrong spot costs far more time later than it saves now. Getting each package into the right route bag the first time is what keeps loading on schedule."},
+{id:"sort",icon:"sort",name:"Sort and move packages",short:"How it gets sorted",
+sum:"Packed orders are sorted toward their destination by robot arms and mobile robots working beside people.",
+dec:"Which outbound path each package takes, and how carts and packages move through the building safely.",
+hard:["Packages arrive jumbled, in every size, shape and wrapping.","Robots that leave fenced areas must sense people and slow or reroute in time.","At a million robots, rare failures become daily events."],
+meas:["Missorts","Jams and exceptions per hour","Robot availability"],
+figs:[["1,000,000","Robots deployed in Amazon operations","mil"],["+10%","Robot fleet travel efficiency expected from a new generative AI model, DeepFleet","mil"],["SIL 2","Safety certification held by Proteus, the first autonomous mobile robot","ti"]],
+note:"Robin, a robot arm, picks single packages out of jumbled piles, and its perception system learns from its own mistakes.",noteSrc:"robin",
+talks:["rob","tiv","brady"],
+floor:"These robots solve the problem a station associate solves by hand: identify a package fast and send it the right way. A missort caught at induct or divert costs seconds. The same package found at loading can delay a route."},
+{id:"launch",icon:"bld",name:"Launch a new building",short:"Is the building ready",
+sum:"Before a fulfillment center opens, every installed component has to be checked. Amazon is using AI image checks to speed this up.",
+dec:"Whether each part of a new building is installed and working before it goes live.",
+hard:["About 200,000 components to verify across about 10,500 workstations.","The manual check took about 2,000 hours per building.","Photos vary in light and angle, which confuses image models."],
+meas:["Time from construction to launch","Defects caught before go-live","False alarms per check"],
+figs:[["92%","Precision of the image check on test modules","ort"],["−60%","Total testing time versus the manual process","ort"],["2,000 hrs","Manual testing effort per facility before","ort"]],
+limit:"Limit: accuracy drops on modules with 40 or more components, and the system was still a prototype in early 2026.",limitSrc:"ort",
+talks:["ind"],
+floor:"The same idea applies to peak season at a station, at a smaller scale: confirm equipment, supplies and staging space are ready before volume arrives. A problem fixed before the sort is cheap; the same problem found during the sort costs the whole shift time."},
+{id:"station",icon:"van",name:"Delivery station and last mile",short:"Which route carries it",
+sum:"Sort centers group packages by ZIP code and send them to delivery stations, where they are sorted by route, bagged, staged and loaded onto vans.",
+dec:"Which route each package joins, which bag and rack it goes in, and how the vans are loaded so drivers can find packages fast.",
+hard:["Everything converges in a few hours before vans leave.","Associates must match each package to the right route bag, often from memory or a handheld.","A missort here becomes a late or failed delivery."],
+meas:["Missorts and packages left behind","Time to stage and load each route","On-time van departures"],
+figs:[["10 vs 2","Packages an associate can buffer with VASS versus the usual method, in early tests","vass"],["30+ min","Saved per route by VAPR, the van's package-finding lights, in early tests","vass"],["2027","Planned start of VASS rollout in some US and European stations","vass"]],
+paths:"Process paths in a station include induct, divert, stow, pick-buffer, staging, trailer loading, water spider and vehicle scan-in. I have worked each of them at DFR8.",
+talks:[],
+floor:"A package's day at the station: it comes off an inbound trailer, is inducted and scanned so it joins a route, diverts to its sort zone, and is stowed into that route's bag. Bags move to staging and are loaded when the route's van arrives. Water spiders keep bags and carts supplied so no one stops to search. The steps where a person must find or match a package are where Amazon's new vision tools aim, and where I would look first for improvements."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const keys=Object.keys(S);
+const ref=k=>`<a href="${S[k][1]}" title="${esc(S[k][0])}">[${keys.indexOf(k)+1}]</a>`;
+const route=document.getElementById('route');
+route.innerHTML=G.map((g,i)=>`<button class="st" type="button" data-i="${i}" aria-pressed="${i===0}" id="go-${g.id}"><span class="ico"><span class="num">${i+1}</span><svg viewBox="0 0 64 64" fill="none" aria-hidden="true">${I[g.icon]}</svg>${box}</span><span><b>${esc(g.name)}</b><small>${esc(g.short)}</small></span></button>`).join('');
+document.getElementById('stages').innerHTML=G.map((g,i)=>`<section class="stage${i===0?' on':''}" id="${g.id}"><div><span class="tag">Stage ${i+1}</span><h2>${esc(g.name)}</h2><p class="sum">${esc(g.sum)}</p></div><div class="q">
+<div><h3>The decision</h3><p>${esc(g.dec)}</p></div>
+<div><h3>What makes it hard</h3><ul>${g.hard.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>
+<div><h3>Common measures</h3><ul>${g.meas.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>
+${g.paths||g.note||g.limit?`<div><h3>${g.paths?'The process paths':g.note?'How the robots cope':'The catch'}</h3><p>${g.paths?esc(g.paths):g.note?esc(g.note)+' '+ref(g.noteSrc):`<span class="limit">${esc(g.limit)}</span> ${ref(g.limitSrc)}`}</p></div>`:''}
+${g.chart?`<figure class="db"><figcaption>${esc(g.chart.title)} ${ref(g.chart.src)}</figcaption>${g.chart.rows.map(r=>{const lo=Math.min(r[2],r[3]),hi=Math.max(r[2],r[3]);return `<div class="dr"><div class="dl">${esc(r[0])}<small>${esc(r[1])}</small></div><div class="dt"><span class="dbar" style="left:${lo}%;width:${hi-lo}%"></span><span class="dot b" style="left:${r[2]}%"></span><span class="dot a" style="left:${r[3]}%"></span></div><div class="dv">${r[2]} → <b>${r[3]}</b></div></div>`}).join('')}<div class="dk"><span><i class="dot b"></i>Before regionalization</span><span><i class="dot a"></i>After regionalization</span><span>Scale 0 to 100</span></div></figure>`:''}
+<div class="figs">${g.figs.map(f=>`<div class="fg"><strong>${esc(f[0])}</strong><span>${esc(f[1])} ${ref(f[2])}</span></div>`).join('')}</div>
+${g.talks.length?`<div class="watch"><h3>Watch</h3><ul>${g.talks.map(k=>`<li><span class="kind">${esc(T[k][1])}</span><a href="${T[k][3]}">${esc(T[k][0])}</a></li>`).join('')}</ul></div>`:''}
+<div class="floor"><h3>From the floor</h3><p>${esc(g.floor)}</p></div>
+</div></section>`).join('');
+const order=[["scot",1],["edel",2],["parn",3],["vul",3],["rob",4],["tiv",4],["brady",4],["ind",5]];
+document.getElementById('talks').innerHTML=order.map(([k,s])=>`<tr><td data-l="Stage">${s}. ${esc(G[s-1].name)}</td><td data-l="Talk"><a href="${T[k][3]}">${esc(T[k][0])}</a></td><td data-l="Publisher">${esc(T[k][1])}</td><td data-l="Date" class="n">${esc(T[k][2])}</td></tr>`).join('');
+document.getElementById('srcs').innerHTML=keys.map(k=>`<li><a href="${S[k][1]}">${esc(S[k][0])}</a></li>`).join('');
+const btns=[...route.querySelectorAll('.st')],secs=[...document.querySelectorAll('.stage')];
+const pick=i=>{btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));secs.forEach((s,j)=>s.classList.toggle('on',j===i))};
+route.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b)return;const i=+b.dataset.i;pick(i);secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)pick(secs.indexOf(en.target))})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
